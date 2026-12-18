@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="description" content="Piano Melody — quản lý lớp học piano, học phí, kết quả học tập và lương giáo viên.">
+  <title>Piano Melody · Quản lý lớp học</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-700-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- Đăng nhập -->
+<section id="login-page" class="login-page">
+  <div class="login-card">
+    <div class="login-brand"><img src="assets/logo.svg" alt="Piano Melody"><div><strong>PIANO MELODY</strong><small>Học đàn mỗi ngày</small></div></div>
+    <h1>Đăng nhập</h1>
+    <p class="hint">Chào mừng bạn quay lại.</p>
+    <form id="login-form" autocomplete="on">
+      <div class="field"><label for="login-user">Tài khoản</label>
+        <div class="input-group"><span class="icon" data-icon="user"></span><input class="input" id="login-user" placeholder="Nhập tài khoản" autocomplete="username" required></div></div>
+      <div class="field"><label for="login-pass">Mật khẩu</label>
+        <div class="input-group"><span class="icon" data-icon="lock"></span><input class="input" id="login-pass" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+          <button type="button" class="toggle-pass" id="login-toggle" aria-label="Hiện mật khẩu"><span class="icon" data-icon="eye"></span></button></div></div>
+      <p class="login-error" id="login-error"></p>
+      <button class="btn btn-primary" type="submit" style="width:100%;height:42px"><span class="icon" data-icon="logout"></span> Đăng nhập</button>
+    </form>
+    <p class="login-foot">Piano Melody · Phiên bản 1.0</p>
+    <p class="copyright"><img src="assets/copyright/macxa-mark.svg" alt="Macxa Group Cloud"> Bản quyền © 2026 · Macxa Group Cloud</p>
+  </div>
+</section>
+
+<!-- Cổng phụ huynh (công khai, chỉ đọc theo token) -->
+<section id="parent-page" hidden><div id="parent-root"></div></section>
+
+<!-- Ứng dụng -->
+<div id="app" class="app" hidden>
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><img src="assets/logo.svg" alt="logo"><div><strong id="brand-name">PIANO MELODY</strong><small id="brand-slogan">Học đàn mỗi ngày</small></div></div>
+    <nav id="sidebar-nav" class="nav"></nav>
+    <div class="sidebar-foot"><div class="mini-card"><strong id="side-center">Trung tâm Piano Melody</strong><span id="side-branches">4 cơ sở · 37 học viên đang học</span></div>
+      <div class="version"><img src="assets/copyright/macxa-mark.svg" alt="Macxa"> Bản quyền © 2026 · Macxa Group Cloud · v1.0</div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menu-btn" class="btn-icon menu-btn" aria-label="Menu"><span class="icon" data-icon="menu"></span></button>
+      <h1 id="topbar-title" class="topbar-title">Tổng quan</h1>
+      <div class="global-search"><span class="icon" data-icon="search"></span><input class="input" id="global-q" placeholder="Tìm học viên, tên ở nhà, số điện thoại..."><kbd>Ctrl K</kbd></div>
+      <div class="topbar-spacer"></div>
+      <button id="top-register" class="btn btn-primary btn-sm"><span class="icon" data-icon="plus"></span><span class="label">Đăng ký học viên</span></button>
+      <div class="lang-switch"><button id="lang-vi" class="lang-btn active"><span class="flag">🇻🇳</span> VI</button><button id="lang-en" class="lang-btn"><span class="flag">🇺🇸</span> EN</button></div>
+      <button id="refresh-btn" class="btn-icon" aria-label="Làm mới"><span class="icon" data-icon="refresh"></span></button>
+      <button id="bell-btn" class="btn-icon bell" aria-label="Thông báo"><span class="icon" data-icon="bell"></span><span class="dot" id="bell-dot" hidden>0</span></button>
+      <div class="user-menu-wrap" id="user-menu-wrap">
+        <button id="user-chip" class="user-chip" aria-haspopup="true" aria-expanded="false"><span id="avatar" class="avatar">TV</span><span class="user-meta"><strong id="user-name">Quản trị viên</strong><small id="user-role">Quản trị viên</small></span><span class="icon" data-icon="chevronDown" style="width:14px;height:14px;color:#94a3b8"></span></button>
+        <div class="user-menu" id="user-menu" role="menu">
+          <div class="user-menu-head"><span id="um-avatar" class="avatar">TV</span><div><strong id="um-name">Quản trị viên</strong><small id="um-role">Quản trị viên</small></div></div>
+          <button class="user-menu-item" data-action="profile" role="menuitem"><span class="icon" data-icon="user"></span> Thông tin tài khoản</button>
+          <button class="user-menu-item" data-action="password" role="menuitem"><span class="icon" data-icon="lock"></span> Đổi mật khẩu</button>
+          <button class="user-menu-item" data-action="settings" data-admin-only role="menuitem"><span class="icon" data-icon="settings"></span> Cài đặt</button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-action="logout" role="menuitem"><span class="icon" data-icon="logout"></span> Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+    <div id="view" class="content"></div>
+  </main>
+
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/bg.js"></script>
+<script src="assets/vendor/qrcode.min.js"></script>
+<script src="assets/vendor/html2canvas.min.js"></script>
+<script src="assets/vendor/jspdf.umd.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/parent.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/students.js"></script>
+<script src="js/pages/fees.js"></script>
+<script src="js/pages/results.js"></script>
+<script src="js/pages/schedule.js"></script>
+<script src="js/pages/salary.js"></script>
+<script src="js/pages/users.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/guide.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Thay các placeholder icon tĩnh trong index.html bằng SVG dùng chung.
+  document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
+</script>
+</body>
+</html>

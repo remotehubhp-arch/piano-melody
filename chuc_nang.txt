@@ -1,0 +1,39 @@
+Webapp - Quản Lý Lớp Học Piano (v1.0)
+Phù hợp với:
+– Lớp dạy đàn piano, organ, guitar
+– Trung tâm âm nhạc
+– Lớp vẽ, múa, võ thuật thu học phí theo khoá tháng
+
+Ghi danh học viên
+• Đăng ký học viên với tên, tên ở nhà, số điện thoại phụ huynh
+• Chọn khoá 1–12 tháng, tự tính ngày kết thúc và ngày tái đóng học phí
+• Học phí tự điền theo bảng giá từng gói, hỗ trợ giảm giá
+• Gia hạn khoá mới bắt đầu đúng ngày tái đóng, chặn trùng thời gian
+• Tạm nghỉ bảo lưu, tự dời ngày kết thúc theo số ngày nghỉ
+
+Học phí và phiếu ghi danh
+• Thu học phí nhiều lần bằng tiền mặt hoặc chuyển khoản, theo dõi công nợ
+• Xuất phiếu ghi danh PDF có mã QR VietQR đúng số tiền
+• Gửi phiếu cho phụ huynh qua Zalo, sao chép ảnh hoặc nội dung
+• Lọc phiếu còn nợ, sắp hết hạn, hết hạn chưa gia hạn
+
+Kết quả học tập
+• Giáo viên đánh giá từ Cần cố gắng đến Xuất sắc kèm nhận xét
+• Lưu link video đàn, phiếu báo cáo có mã QR mở video
+• Đếm ngược 30 ngày báo cáo phụ huynh, cảnh báo sắp hạn và quá hạn
+• Gửi báo cáo qua Zalo, tự đánh dấu đã gửi phụ huynh
+
+Nhiều cơ sở
+• Quản lý học viên theo từng cơ sở, xem nhanh bằng thẻ cơ sở
+• Cảnh báo học viên sắp hết hạn học phí theo số ngày tự đặt
+• Tổng quan học viên, doanh thu, đã đóng, còn nợ của toàn bộ cơ sở
+
+Giáo viên và lương
+• Lịch làm việc giáo viên thứ 2 đến chủ nhật, chia sáng chiều tối
+• Chấm công đánh dấu ca nghỉ, ca dạy thêm, thưởng và khấu trừ
+• Tính lương theo số ca nhân đơn giá, chốt lương khi đã trả
+
+Báo cáo và hệ thống
+• Biểu đồ doanh thu 6 tháng theo cơ sở, xuất Excel và PDF mọi danh sách
+• Phân quyền quản trị viên và quản lý cơ sở theo từng cơ sở
+• Song ngữ Việt – Anh, đổi tiền tệ và kiểu ngày, dùng tốt trên điện thoại

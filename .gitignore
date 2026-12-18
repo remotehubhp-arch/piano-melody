@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+
+# secrets & cấu hình cục bộ (không bao giờ đưa lên GitHub)
+.github_token
+pushgit_config.json
+cloudflare_credentials.json
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare / build
+.wrangler/
+.worker-release.json
+
+# PushGit / local
+.local-app/
+backups/
+*_backup_*.zip
+__pycache__/
+*.pyc
+
+# Ảnh mockup tham chiếu ở thư mục gốc (lớn, không đưa lên Git/Cloudflare)
+/1797*.jpg
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

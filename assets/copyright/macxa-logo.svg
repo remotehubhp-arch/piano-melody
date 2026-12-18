@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none" role="img" aria-label="Macxa Group Cloud">
+  <defs>
+    <linearGradient id="c4-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="c4-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0284c7" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g transform="translate(20, 10)" filter="url(#c4-shadow)">
+    <rect width="100" height="100" rx="22" fill="url(#c4-blue)"/>
+    <path d="M 24 70 C 20 70 17 66 17 62 C 17 58 20 54 24 54 C 25 46 32 40 40 40 C 44 40 48 42 50 45 C 53 38 60 34 68 34 C 78 34 86 42 86 52 C 90 53 93 57 93 61 C 93 66 89 70 84 70 Z" fill="#ffffff" opacity="0.25"/>
+    <path d="M 30 70 L 30 46 L 50 64 L 70 46 L 70 70" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="76" width="40" height="5" rx="2.5" fill="#facc15"/>
+  </g>
+  <text x="140" y="58" font-family="'Lexend','Be Vietnam Pro',system-ui,sans-serif" font-size="34" font-weight="700" fill="#0f172a" letter-spacing="-0.02em">MACXA</text>
+  <text x="142" y="86" font-family="'Lexend','Be Vietnam Pro',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0284c7" letter-spacing="0.28em">GROUP CLOUD</text>
+  <rect x="142" y="96" width="38" height="3.5" rx="2" fill="url(#c4-blue)"/>
+</svg>

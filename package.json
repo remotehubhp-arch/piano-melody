@@ -1,0 +1,24 @@
+{
+  "name": "piano-melody-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Webapp quản lý lớp học piano — D1 + R2, PWA, song ngữ Việt/Anh",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop piano-melody",
+    "pm2:restart": "pm2 restart piano-melody",
+    "icons": "python scripts/make_icons.py",
+    "db:init": "wrangler d1 execute piano-melody-db --remote --file=worker/schema.sql --config wrangler.jsonc",
+    "deploy": "wrangler deploy --config wrangler.jsonc",
+    "verify": "node scripts/verify.mjs && python scripts/test-pushgit-security.py",
+    "cf:build": "node scripts/prepare-worker.mjs",
+    "cf:deploy": "node scripts/deploy-app.mjs",
+    "cf:migrate": "npm run db:init",
+    "pushgit": "python PushGit.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.127.1"
+  }
+}
