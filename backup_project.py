@@ -1,5 +1,6 @@
 """Sao lưu local Piano Melody thành ZIP (loại thư mục nặng + file bí mật)."""
 import os
+import sys
 import time
 import zipfile
 
@@ -10,6 +11,10 @@ EXCLUDED_FILES = {'.github_token', 'pushgit_config.json', 'cloudflare_credential
                   '.worker-release.json'}
 
 def main():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
     ts = time.strftime('%Y%m%d_%H%M%S')
     out_dir = os.path.join(ROOT, 'backups')
     os.makedirs(out_dir, exist_ok=True)

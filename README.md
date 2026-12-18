@@ -40,35 +40,45 @@ npm run pm2:stop
 - Font Be Vietnam Pro self-host, chỉ 4 weight 400/500/600/700 (không dùng 800).
 - Logo bản quyền: **Macxa Group Cloud — Concept 4 (Precision Monogram)** từ central-skills, đặt ở chân sidebar và form đăng nhập. Brand Piano Melody giữ nguyên.
 
-## Cloudflare D1 + R2
+## Cloudflare (đang chạy thật)
 
-```bash
-# 1. Tạo D1 & R2, điền database_id / bucket_name vào worker/wrangler.toml
-npx wrangler d1 create piano-melody-db
-npx wrangler r2 bucket create piano-melody-assets
-
-# 2. Tạo bảng
-npm run db:init
-
-# 3. Deploy Worker API
-npm run deploy
-```
+- **Website:** https://hocpiano.ungdung.cloud (Worker dự phòng: https://piano-melody.remotehubhp.workers.dev)
+- **GitHub:** https://github.com/remotehubhp-arch/piano-melody
+- **Kiến trúc:** một Cloudflare Worker (`piano-melody`) phục vụ cả giao diện tĩnh (Workers Static Assets, thư mục gốc) lẫn API (`/api/*`, `run_worker_first`), gắn D1 + R2. Cấu hình ở `wrangler.jsonc`.
+- **D1:** `piano-melody-db` (binding `DB`) · **R2:** `piano-melody-assets` (binding `R2`) · **Custom domain:** `hocpiano.ungdung.cloud` trên zone `ungdung.cloud`.
+- **Đăng nhập production:** `admin` / `Admin@3647` (đổi mật khẩu sau lần đăng nhập đầu).
 
 Worker (`worker/src/index.js`) cung cấp:
 `GET /api/health`, `POST /api/login`, `GET /api/bootstrap`, `POST /api/sync`,
-`POST /api/upload` (R2), `GET /api/qr`.
+`POST /api/upload` (R2), `GET /api/qr`, cổng phụ huynh `GET /api/parent/:token` + `POST /api/parent/:token/view`.
 
-Khi triển khai thật, đặt biến `R2_PUBLIC_BASE` (URL công khai của bucket R2)
-để `/api/upload` trả link dùng được cho logo/video; D1 cũ sẽ được Worker tự
-bổ sung cột `schedules.studentIds` và bảng `sessionLogs` ở lần bootstrap/sync
-đầu tiên (hoặc chạy lại `npm run db:init` với `worker/schema.sql` mới).
+Lệnh triển khai chuẩn (dùng cho PushGit **Deploy All**):
+
+```bash
+npm install        # gồm wrangler (devDependency)
+npm run verify     # kiểm tra cú pháp JS/Python PushGit, ràng buộc font, cấu hình CF
+npm run cf:build   # kiểm tra cấu hình + ghi dấu build (.worker-release.json)
+npm run cf:deploy  # verify → wrangler deploy → smoke test website + /api/health
+npm run db:init    # tạo/cập nhật bảng D1 từ worker/schema.sql trên production
+```
+
+Trên Cloudflare, `js/config.js` tự đặt `window.API_BASE = location.origin`; ở localhost (PM2 cổng 4173) vẫn là chế độ localStorage như cũ. Khi đặt biến `R2_PUBLIC_BASE` (URL công khai của bucket R2), `/api/upload` sẽ trả link dùng được cho logo/video. D1 cũ được Worker tự bổ sung cột/bảng thiếu ở lần bootstrap/sync đầu tiên.
 
 > QR trên phiếu là VietQR thật (payload + CRC16, tạo ở giao diện và đồng bộ ở
 > `GET /api/qr` của Worker). Nút Zalo hiện sao chép ảnh PNG/nội dung để dán vào
-> cuộc trò chuyện; gửi tự động qua Zalo OA nằm ở ROADMAP Mục 12.
+> cuộc trò chuyện; nhắc tự động gửi qua webhook Zalo nếu cấu hình trong Cài đặt.
 
-Ở chế độ local, dữ liệu lưu trong `localStorage`. Để dùng API từ xa, gán
-`window.API_BASE = 'https://<worker>.<account>.workers.dev'` trước khi tải `js/app.js`.
+## PushGit (một nút Deploy All)
+
+Chạy bằng `run_pushgit.bat` (hoặc `python PushGit.py` / `python PushGit_Cloudflare.py`):
+
+- **STATUS / SYNC / BACKUP LOCAL (ZIP) / BACKUP GIT (tag):** kiểm tra Git, kéo bản mới, sao lưu zip (đã loại file bí mật), tạo tag backup đẩy GitHub.
+- **DEV (PM2):** chạy server local cổng 4173 · **BUILD CF:** `npm run cf:build` · **DEPLOY CF:** `npm run cf:deploy`.
+- **PUSH GIT:** commit + push GitHub (`remotehubhp-arch/piano-melody`, nhánh hiện tại).
+- **🔥 DEPLOY ALL:** `verify` → commit/push GitHub → `cf:build` → `cf:deploy` → smoke test `hocpiano.ungdung.cloud`. Log thời gian thực trên giao diện; không chạy chồng tác vụ; lệnh con chạy ẩn cửa sổ CMD.
+- **CONFIG:** điền GitHub owner/repo/email + **GitHub Token** của riêng dự án này (lưu ở `.github_token` + `pushgit_config.json`, hai file này nằm trong `.gitignore`, không lên GitHub/ZIP backup). Chưa dán token thì PushGit chưa push được — mở CONFIG, dán token rồi Lưu.
+
+Cần Python + PySide6 (`pip install PySide6`) và đã đăng nhập Cloudflare bằng Wrangler (`wrangler login` hoặc biến `CLOUDFLARE_API_TOKEN`).
 
 ## Cấu trúc
 
@@ -84,8 +94,10 @@ assets/copyright/       Logo bản quyền Macxa (mark + lockup)
 js/data.js              Store D1-shaped + dữ liệu mẫu
 js/pages/*.js           Router pages
 js/modals.js            Modal dùng chung
-worker/                 Cloudflare Worker + D1 schema + R2
+worker/                 Cloudflare Worker API + D1 schema (wrangler.jsonc ở thư mục gốc)
+PushGit.py              Công cụ Deploy All một nút (GitHub + Cloudflare)
 scripts/make_icons.py   Tạo icon PWA từ logo
+scripts/verify.mjs      Kiểm tra trước deploy (npm run verify)
 ecosystem.config.js     Cấu hình PM2 (cổng 4173)
 ui-design.md            Thiết kế & lịch sử thay đổi
 ROADMAP.md              Kế hoạch phát triển (vai trò giáo viên, điểm danh, QR...)

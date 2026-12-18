@@ -34,8 +34,17 @@ async function smoke(url, expectStatus, mustInclude) {
   }
   throw new Error("Smoke test thất bại: " + lastErr);
 }
-const home = await smoke(base + "/", 200, "Piano Melody");
-const health = await smoke(base + "/api/health", 200, "\"ok\":true");
+let usedBase = base;
+try {
+  await smoke(base + "/", 200, "Piano Melody");
+} catch (e) {
+  // DNS tên miền riêng có thể chưa lan tới resolver cục bộ; kiểm tra qua workers.dev cùng Worker.
+  usedBase = "https://piano-melody.remotehubhp.workers.dev";
+  console.warn("Smoke qua tên miền riêng lỗi (" + e.message + ") — thử lại qua " + usedBase);
+  await smoke(usedBase + "/", 200, "Piano Melody");
+}
+const home = await smoke(usedBase + "/", 200, "Piano Melody");
+const health = await smoke(usedBase + "/api/health", 200, "\"ok\":true");
 const healthJson = JSON.parse(health);
 if (!healthJson.d1) throw new Error("Smoke test: Worker chưa gắn D1 (binding DB).");
-console.log(`Deploy OK: ${base} · /api/health d1=${healthJson.d1} r2=${healthJson.r2} assets=${healthJson.assets}`);
+console.log(`Deploy OK: ${usedBase} · /api/health d1=${healthJson.d1} r2=${healthJson.r2} assets=${healthJson.assets}`);
